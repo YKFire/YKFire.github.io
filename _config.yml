@@ -1,0 +1,55 @@
+title: YKFire
+description: YKFire 的工程笔记。记录大模型应用开发、后端架构与系统设计中的实践和思考。
+url: https://ykfire.github.io
+baseurl: ''
+lang: zh-CN
+timezone: Asia/Shanghai
+author: YKFire
+github_url: https://github.com/YKFire
+email: ykfire@163.com
+
+plugins:
+  - jekyll-archives
+  - jekyll-paginate
+  - jekyll-sitemap
+
+paginate: 9
+paginate_path: /page:num/
+
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+defaults:
+  - scope:
+      path: ''
+      type: posts
+    values:
+      layout: post
+      toc: true
+      permalink: /posts/:title/
+  - scope:
+      path: ''
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layout: collection
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/
+
+include: [.nojekyll]
+exclude:
+  - README.md
+  - LICENSE
+  - tools
+  - vendor
+  - node_modules
+  - output
+  - Gemfile
+  - Gemfile.lock

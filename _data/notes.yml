@@ -1,0 +1,369 @@
+'2024-01-21-AutomaticAssembly.md':
+  summary: '引入一个 Starter，Spring Boot 就能配好一组 Bean。顺着启动源码，看它如何筛选并加载配置类。'
+  cover: 1
+  topics: [Java, Spring Boot, 源码阅读]
+
+'2024-01-14-TCP&UDP.md':
+  summary: '一次 DNS 查询和一次网页请求，对传输协议的要求有何不同？从三次握手讲起，看看两种协议如何处理丢包与乱序。'
+  cover: 2
+  topics: [TCP, UDP]
+
+'2024-01-07-NetWorkLayerTwo.md':
+  summary: '一份 IPv6 数据报，怎样穿过只认识 IPv4 的路由器？先读懂地址和报文首部，再看看隧道两端如何封装与还原数据。'
+  cover: 3
+  topics: [IP, 路由交换]
+
+'2023-12-31-NetWorkLayerOne.md':
+  summary: '几个分组同时抵达路由器，都要从同一个端口出去，谁先走？沿着输入端口、交换结构和输出队列，找出排队与调度的规律。'
+  cover: 4
+  topics: [路由交换]
+
+'2023-12-24-CommentingSystem.md':
+  summary: '同一条评论，作者能编辑，旁人能举报。谁来决定按钮是否显示？再往后端看，多级回复的关系又该怎样存进数据库？'
+  cover: 5
+  topics: [系统设计, 数据库, Web 开发]
+
+'2023-12-17-PDCA.md':
+  summary: '技术规划写满了待办事项，怎么判断做完有没有用？用 PDCA 模型拆解目标，安排里程碑，提前评估资源和风险。'
+  cover: 6
+  topics: [工程师成长]
+
+'2023-12-10-Gaming&Microservices.md':
+  summary: '玩家按下技能键，服务器却在等跨服务调用超时重试。几百毫秒的延迟，足以改变游戏团队对微服务的取舍。'
+  cover: 7
+  topics: [微服务, RPC, 系统设计]
+
+'2023-12-03-Distributed&Cluster.md':
+  summary: '把同一套服务部署到多台机器，和把业务拆给不同机器做，有什么区别？对照两种部署方式，聊聊扩容、容错与数据一致性。'
+  cover: 14
+  topics: [分布式系统, 系统设计]
+
+'2023-11-26-surroundedByAlgorithms.md':
+  summary: '大批量对账要排序，地图导航要找最短路径，连无人机悬停也得算。沿着十种日常算法，看看课本里的知识都用在了哪里。'
+  cover: 9
+  topics: [算法]
+
+'2023-11-19-NetWorkProtocol5.md':
+  summary: '接收方来不及处理，和网络中途出现拥塞，都会让发送方放慢速度。看看 TCP 如何用两扇不同的窗口控制发送量。'
+  cover: 10
+  topics: [TCP]
+
+'2023-11-12-NetWorkProtocol4.md':
+  summary: '一个数据包迟迟没到，它是丢了，还是走了慢路？读懂重复确认与选择性确认，看看 TCP 如何判断何时重传、重传哪一段。'
+  cover: 12
+  topics: [TCP]
+
+'2023-11-05-NetWorkProtocol3.md':
+  summary: '一端已经停止发送，另一端为何还能继续传数据？从三次握手走到四次挥手，理解半关闭和最后那段等待的意义。'
+  cover: 4
+  topics: [TCP]
+
+'2023-10-29-NetWorkProtocol2.md':
+  summary: '对照 UDP 和 TCP 的报文首部，看序号与确认号怎样配合，以及发送方如何借助滑动窗口连续发出多个报文段。'
+  cover: 13
+  topics: [UDP, TCP]
+
+'2023-10-22-NetWorkProtocol.md':
+  summary: '一台服务器用同一个端口接收许多请求，怎么分清它们各自属于哪条连接？答案藏在套接字、地址与端口号的组合里。'
+  cover: 2
+  topics: [Socket, TCP, UDP]
+
+'2023-10-15-RPCApply.md':
+  summary: '一场模拟面试，从一次远程调用追问到注册中心选型、负载均衡与超时重试。把 RPC 框架的设计决策逐层讲清楚。'
+  cover: 15
+  topics: [RPC, 分布式系统, 系统设计]
+
+'2023-10-08-ApplyProtocol3.md':
+  summary: '点开一段视频，内容从哪台服务器发来，画质又为何随网速变化？串起缓存、内容分发与自适应码率，再看文件和邮件如何传递。'
+  cover: 8
+  topics: [HTTP, 缓存]
+
+'2023-10-01-ApplyProtocol2.md':
+  summary: '浏览器接连发出两次请求，网站怎么认出是同一个人？读一遍 HTTP 请求与响应报文，追踪会话标识在两端的传递。'
+  cover: 16
+  topics: [HTTP, Web 开发, 身份认证]
+
+'2023-09-25-DataBaseSplit.md':
+  summary: '单表越来越大，按业务拆还是按数据行拆？比较垂直切分与水平切分，也算一算跨库查询、分布式事务和数据倾斜的代价。'
+  cover: 11
+  topics: [数据库, 分布式系统]
+
+'2023-09-18-ApplyProtocol.md':
+  summary: '邮件和实时通话对延迟、丢包的容忍度相差很大。从两个进程如何找到彼此说起，看看应用该怎样选择传输服务。'
+  cover: 12
+  topics: [Socket, TCP, UDP]
+
+'2023-09-11-NetworkTCPandIP.md':
+  summary: '一段应用数据离开主机前，会被逐层加上哪些信息？把数据包一层层拆开，分清端口号、IP 地址和 MAC 地址各自的用途。'
+  cover: 10
+  topics: [TCP, IP]
+
+'2023-09-04-NetworkThree.md':
+  summary: '把数据送上链路和让信号抵达对端，花的是两段不同的时间。沿着分组的传输路径，分辨时延、丢包与吞吐量之间的关系。'
+  cover: 2
+  topics: [路由交换]
+
+'2023-08-28-NetworkTwo.md':
+  summary: '早期用户把作业装进磁带排队等结果，后来多台终端可以共享一台主机。回顾批处理、分时系统到计算机联网的演变。'
+  cover: 14
+  topics: [互联网史, IP]
+
+'2023-08-21-NetworkOne.md':
+  summary: '早期的计算机网络各自独立，后来怎样连成今天的互联网？回顾第一批联网实验、通信协议的诞生和中国接入互联网的历程。'
+  cover: 4
+  topics: [互联网史, TCP]
+
+'2023-08-14-MicroservicesThree.md':
+  summary: '服务拆开后，一次调用要先找到实例，再选路、处理超时和故障。顺着请求走一遍，看看灰度发布、熔断和链路追踪各在哪一步介入。'
+  cover: 11
+  topics: [微服务, 分布式系统, 消息队列]
+
+'2023-08-07-MicroservicesTwo.md':
+  summary: '停车缴费和商城购物都需要订单、支付与优惠券。这些功能该合并还是独立？继续用停车场项目推敲微服务的边界。'
+  cover: 8
+  topics: [微服务, 系统设计]
+
+'2023-07-31-MicroservicesOne.md':
+  summary: '一套停车场系统，起初一个应用加一个数据库就够了。随着车场增多、商城上线，看看每一次架构调整解决了什么问题。'
+  cover: 3
+  topics: [微服务, 系统设计, 数据库]
+
+'2023-07-24-rangeApplication.md':
+  summary: '拖动哔哩哔哩的进度条，长视频几乎立刻就能接着放。打开浏览器开发者工具，看看播放器每次到底下载了哪一段。'
+  cover: 7
+  topics: [HTTP, 调试, Web 开发]
+
+'2023-07-17-range.md':
+  summary: '用 HTTP Range 把一个大文件拆成几段并发下载，再在浏览器里按字节顺序拼回去，直接预览图片或保存文件。'
+  cover: 13
+  topics: [HTTP, JavaScript, 并发编程]
+
+'2023-07-10-gptprompt.md':
+  summary: '把一个笼统的问题改写成具体的任务，给出角色、背景和输出要求。通过几轮对话，观察提示词怎样影响回答的方向。'
+  cover: 5
+  topics: [ChatGPT, 大模型]
+
+'2023-07-02-gpt.md':
+  summary: '语言模型怎样从续写文本走到理解指令？回顾 GPT 系列的演进，看看人类给多份答案排序，如何帮助模型学习偏好。'
+  cover: 8
+  topics: [大模型, ChatGPT]
+
+'2023-06-25-JVM.md':
+  summary: '对象分配在哪里，什么时候会触发垃圾回收？从内存分区和回收机制讲起，再梳理类加载的双亲委派机制与解析时机。'
+  cover: 14
+  topics: [Java]
+
+'2023-06-18-request.md':
+  summary: '假如我是一条网络请求，从地址栏按下回车出发，经过域名解析、握手和转发，走进 Tomcat 和数据库，再带着结果回来。'
+  cover: 10
+  topics: [HTTP, TCP, Web 开发]
+
+'2023-06-11-Plan.md':
+  summary: '入职一个月，开始琢磨研发工程师的成长方向。借几则案例，看看架构设计、问题分析和能独立负责的系统范围如何一起变化。'
+  cover: 18
+  topics: [工程师成长, 系统设计]
+
+'2023-06-04-jarandwar.md':
+  summary: '同一个项目，为什么打成 JAR 就能直接启动，打成 WAR 却常要放进容器？对照两种包的结构、构建和部署方式。'
+  cover: 11
+  topics: [Java, Spring Boot, 应用部署]
+
+'2023-06-04-Autowired.md':
+  summary: '在构造方法中使用注入的字段，为什么可能拿到空值？按时间排一遍对象初始化和依赖注入，再比较几种注入方式。'
+  cover: 1
+  topics: [Java, Spring Boot]
+
+'2023-05-27-DataConsistency.md':
+  summary: '数据库刚写入新值，旧值却又回到了缓存里。把并发读写按时间排开，看看删除重试、失败补偿与过期时间能解决哪些问题。'
+  cover: 15
+  topics: [数据库, 缓存, Redis]
+
+'2023-05-15-Rabbitmq.md':
+  summary: '一条消息发给交换机后，会进入哪个队列？沿着投递路径看路由规则如何生效，再看消息超时或遭到拒绝后会去哪里。'
+  cover: 12
+  topics: [消息队列, 分布式系统]
+
+'2023-05-13-JavaCollection.md':
+  summary: '同样是一组元素，有时要保留插入顺序，有时要去重或排序。对照 Java 集合的底层结构，理解这些行为从何而来。'
+  cover: 3
+  topics: [Java, 集合框架]
+
+'2023-05-06-reflect.md':
+  summary: '运行时才知道类名，还能创建对象、读写字段、调用方法吗？用一个简单的 Java 类做实验，把常用反射操作封装起来。'
+  cover: 6
+  topics: [Java]
+
+'2023-04-28-aop.md':
+  summary: '每个业务方法都要检查权限、记录日志，重复代码该放在哪里？动手写两个 Spring 切面，再与过滤器和拦截器比较。'
+  cover: 16
+  topics: [Java, 身份认证]
+
+'2023-04-22-threadpool.md':
+  summary: '新任务提交到线程池，是马上执行、排队等待，还是被拒绝？把核心线程数、队列容量和最大线程数放进一次任务调度里理解。'
+  cover: 9
+  topics: [并发编程, Java]
+
+'2023-04-13-DockerCommand.md':
+  summary: '重新部署旧项目时整理的一份 Docker 速查笔记。收录镜像和容器的常用命令，以及前后端构建与多服务编排示例。'
+  cover: 11
+  topics: [应用部署, 开发工具]
+
+'2023-04-08-ORM.md':
+  summary: '哪些查询适合交给框架，哪些需要手写 SQL？对比 MyBatis 和 Hibernate 的映射方式与开发成本。'
+  cover: 14
+  topics: [数据库, Java]
+
+'2023-04-01-PriorityQueue.md':
+  summary: '优先队列只保证队首元素优先，其余元素怎么排？看堆在插入和删除时如何调整，再用自定义比较器找出出现频率最高的几个数。'
+  cover: 4
+  topics: [集合框架, Java, 算法]
+
+'2023-03-25-ZeroTier.md':
+  summary: '云计算课上有道实验题，几台主机不用公网地址怎样互相调用服务？记录用 ZeroTier 创建虚拟网络和接入设备的过程。'
+  cover: 10
+  topics: [开发工具, IP]
+
+'2023-03-19-Java8.md':
+  summary: '从把一段逻辑作为参数传入方法开始，用 Lambda 和方法引用处理集合，再用流完成筛选、分组与统计。'
+  cover: 8
+  topics: [Java, 集合框架]
+
+'2023-03-16-Filtersandinterceptors.md':
+  summary: '同一次请求经过过滤器和拦截器，谁先执行？用项目里的配置和运行结果，比较两者的触发时机、处理范围与注入方式。'
+  cover: 16
+  topics: [Spring Boot, Java, Web 开发]
+
+'2023-03-05-Trie.md':
+  summary: '搜索框只输入几个字，下拉列表便能补全一串候选词。把热词沿公共前缀存进树里，再用深度优先遍历找出后缀。'
+  cover: 9
+  topics: [算法, 树与图, Java]
+
+'2023-02-25-Socket.md':
+  summary: '用 Java 写一个回声服务器，客户端发来一行文字，服务端就原样送回。顺着两端代码看监听、连接、读写与关闭。'
+  cover: 2
+  topics: [Socket, Java, TCP]
+
+'2023-02-19-RPC.md':
+  summary: '看似普通的一次方法调用，实际执行代码的却是另一台机器。追踪参数如何序列化、找到服务端，再把结果送回调用方。'
+  cover: 15
+  topics: [RPC, 序列化, 分布式系统]
+
+'2023-02-04-Block.md':
+  summary: '业务还没做完，锁却已过期并被另一个线程拿到。沿着这个并发问题，梳理 Redis 分布式锁的原子操作、归属检查与续期。'
+  cover: 17
+  topics: [Redis, 并发编程, 分布式系统]
+
+'2023-01-28-Debug.md':
+  summary: '想停在循环里出错的那一次，或只打印变量又不打断程序？整理日常调试常用的条件断点、日志断点和执行回退技巧。'
+  cover: 18
+  topics: [调试, Java, 开发工具]
+
+'2023-01-21-ArrayList.md':
+  summary: '从扩容时的数组复制，到子列表与原列表共享数据，读一遍 ArrayList 源码，再判断哪些场景仍值得直接用数组。'
+  cover: 4
+  topics: [集合框架, 源码阅读, Java]
+
+'2023-01-14-LinkedList.md':
+  summary: '按下标查找元素时，双向链表会选择从更近的一端出发。读一遍节点定位、插入和遍历的源码，比较链表与动态数组的开销。'
+  cover: 11
+  topics: [集合框架, 源码阅读, Java]
+
+'2023-01-07-AllMySQL.md':
+  summary: '一条 SQL 进入 MySQL 后，谁来解析语句、选择执行计划、读取数据？从连接层到存储引擎，逐层梳理各自的分工。'
+  cover: 14
+  topics: [数据库, 系统设计]
+
+'2022-12-31-MonStack.md':
+  summary: '下一次升温要等几天，柱状图能放下多大的矩形？用单调栈寻找两侧边界，再给数组加上哨兵，省去收尾时的特殊判断。'
+  cover: 3
+  topics: [算法]
+
+'2022-12-29-Network.md':
+  summary: '七层、五层、四层，几种网络模型怎样对应？把协议放回各自的层次，梳理地址划分、连接管理和数据传输的分工。'
+  cover: 10
+  topics: [IP, TCP, UDP]
+
+'2022-12-28-Password.md':
+  summary: '访问 HTTPS 网站时，浏览器如何确认对方的身份？结合对称加密与非对称加密的分工，梳理服务器证书和证书颁发机构的作用。'
+  cover: 17
+  topics: [身份认证, HTTP]
+
+'2022-12-22-IssueBlog .md':
+  summary: '前后端分离的项目在本地跑通了，接下来怎样上线？记录多环境配置、准备云服务器、用宝塔面板部署和绑定域名的过程。'
+  cover: 7
+  topics: [应用部署, Web 开发]
+
+'2022-12-04-WebStorage.md':
+  summary: '刷新页面和关闭标签页之后，哪些数据还在？用跨页面传值的例子比较本地存储、会话存储和 Cookie 的生命周期。'
+  cover: 8
+  topics: [Web 开发, JavaScript]
+
+'2022-11-27-JavaDTOVO.md':
+  summary: '接口只接收几个字段，页面却要展示多张表的数据。结合控制层的入参和返回值，分清 DTO 与 VO 各自承担的职责。'
+  cover: 11
+  topics: [Java, Web 开发]
+
+'2022-11-20-KnowWhy.md':
+  summary: '一道算法题做过了，换个问法还能认出来吗？记下这段时间练习联想、归纳和问题转化的心得，试着把解法讲成自己的话。'
+  cover: 18
+  topics: [算法, 工程师成长]
+
+'2022-11-12-Stcak.md':
+  summary: '遇到右括号时，总要先找最近一个还没匹配的左括号。沿着后进先出的思路，练习括号匹配、表达式求值和深度优先搜索。'
+  cover: 4
+  topics: [算法, 树与图]
+
+'2022-11-07-Queue.md':
+  summary: '从起点出发，一层一层向外找，为什么先找到的路线最短？用队列实现广度优先搜索，练习转盘锁和矩阵中的距离问题。'
+  cover: 2
+  topics: [算法, 树与图]
+
+'2022-10-30-Cross.md':
+  summary: '前端和接口只差一个端口，浏览器就提示跨域。弄清同源策略的判断条件，再比较注解、过滤器和全局配置三种处理方式。'
+  cover: 13
+  topics: [HTTP, Web 开发, Spring Boot]
+
+'2022-10-22-serialVersionUID.md':
+  summary: '给实体类加一个字段，之前存下来的对象还能读出来吗？用四组序列化实验，观察版本号和字段变化对读取结果的影响。'
+  cover: 17
+  topics: [Java, 序列化]
+
+'2022-10-13-String.md':
+  summary: '匹配到一半遇到不同的字符，之前比过的部分还能用吗？从公共前缀和回文子串练起，再看 KMP 如何减少重复比较。'
+  cover: 12
+  topics: [算法]
+
+'2022-10-02-DP.md':
+  summary: '凑出一笔钱，怎样让用到的钞票张数最少？从这个例子理解最优子结构，再用最长回文子串练习状态转移和遍历顺序。'
+  cover: 11
+  topics: [算法]
+
+'2022-09-24-Array.md':
+  summary: '从一维数组的下标到二维矩阵的行列坐标，用中心索引、合并区间、旋转矩阵和对角线遍历练习边界判断与原地操作。'
+  cover: 4
+  topics: [算法]
+
+'2022-09-18-Tree.md':
+  summary: '给出两份不同顺序的遍历结果，怎样把一棵二叉树还原出来？从四种遍历方式练起，再处理树的构造、公共祖先和序列化。'
+  cover: 16
+  topics: [树与图, 算法, 序列化]
+
+'2022-09-18-JWT.md':
+  summary: '用户登录后，服务器如何识别下一次请求？比较会话标识和 JWT 在单机与多服务场景中的用法，再拆开令牌看它的三部分。'
+  cover: 8
+  topics: [身份认证, Web 开发]
+
+'2022-09-09-List.md':
+  summary: '反转链表要先保留哪条连接，两根指针怎样判断有没有环？从单链表和双向链表的实现开始，练习指针移动与节点重连。'
+  cover: 15
+  topics: [算法]
+
+'2022-09-09-Git&GitHub.md':
+  summary: '一次代码修改，从工作区到暂存区，再到本地和远程仓库。按场景整理 Git 命令，也记下在 GitHub 搜索项目的技巧。'
+  cover: 9
+  topics: [开发工具]
+
+'2022-09-02-MyFirstBlog.md':
+  summary: '博客的第一篇，先放一小段 hello world 试试代码排版，再贴一张书桌旁的插画。就从这里，跟世界打个招呼。'
+  cover: 18
+  topics: [工程师成长]

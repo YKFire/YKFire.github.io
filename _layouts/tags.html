@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<div class="wrap compact">
+  <h1>标签<small>{{ site.tags.size }} 个标签</small></h1>
+  <div class="topics tags">
+    {% for tag in site.data.labels %}
+      <a href="{{ '/tags/' | relative_url }}{{ tag[0] | slugify }}/">{{ tag[0] | escape }}<span>{{ tag[1].size }}</span></a>
+    {% endfor %}
+  </div>
+</div>

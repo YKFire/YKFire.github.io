@@ -1,0 +1,27 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang }}">
+  <id>{{ '/' | absolute_url | xml_escape }}</id>
+  <title>{{ site.title | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <author><name>{{ site.author | xml_escape }}</name></author>
+  <icon>{{ '/assets/art/mark.svg' | absolute_url | xml_escape }}</icon>
+  <link rel="self" href="{{ page.url | absolute_url | xml_escape }}"/>
+  <link rel="alternate" href="{{ '/' | absolute_url | xml_escape }}"/>
+  {% for post in site.posts limit: 10 %}
+  {% assign address = post.url | absolute_url | xml_escape %}
+  <entry>
+    <id>{{ address }}</id>
+    <title>{{ post.title | xml_escape }}</title>
+    <link rel="alternate" href="{{ address }}"/>
+    <published>{{ post.date | date_to_xmlschema }}</published>
+    <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+    <summary>{{ post.description | default: post.excerpt | strip_html | xml_escape }}</summary>
+    <content type="html" xml:base="{{ address }}">{{ post.content | xml_escape }}</content>
+  </entry>
+  {% endfor %}
+</feed>

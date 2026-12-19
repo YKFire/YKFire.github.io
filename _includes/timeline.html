@@ -1,0 +1,13 @@
+{% assign years = include.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+  <section class="panel paper timeline" id="year-{{ year.name }}">
+    <h2>{{ year.name }}<small>{{ year.items.size }} 篇</small></h2>
+    {% for post in year.items %}
+      <a href="{{ post.url | relative_url | escape }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m-%d' }}</time>
+        <span>{{ post.title | escape }}</span>
+        {% include icon.html name="right" %}
+      </a>
+    {% endfor %}
+  </section>
+{% endfor %}

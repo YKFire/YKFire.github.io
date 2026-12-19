@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ site.lang }}" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% capture title %}{% if page.title %}{{ page.title | escape }} · {% elsif paginator.page > 1 %}第 {{ paginator.page }} 页 · {% endif %}{{ site.title }}{% endcapture %}
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:image" content="{{ '/assets/art/prism.webp' | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  <link rel="icon" href="{{ '/assets/art/mark.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="{{ '/assets/blog.css' | relative_url }}">
+  {% if page.layout == 'post' %}<link rel="stylesheet" href="{{ '/assets/post.css' | relative_url }}">{% endif %}
+  <script defer src="{{ '/assets/blog.js' | relative_url }}"></script>
+  {% if page.layout == 'post' %}<script defer src="{{ '/assets/post.js' | relative_url }}"></script>{% endif %}
+</head>
+<body>
+  {% include icons.html %}
+  <a class="skip" href="#main">跳至内容</a>
+  {% include header.html %}
+  <main id="main">{{ content }}</main>
+  <footer class="wrap footer">
+    <span>© {{ site.time | date: '%Y' }} {{ site.title }}</span>
+    {% include social.html %}
+  </footer>
+  <button id="to-top" class="square panel" hidden aria-label="回到顶部">{% include icon.html name="up" %}</button>
+  <dialog id="finder" aria-label="搜索文章" data-index="{{ '/search.json' | relative_url }}">
+    <div class="search-line">
+      {% include icon.html name="search" %}
+      <input type="search" placeholder="搜索文章、分类或标签" aria-label="关键词" autofocus>
+      <button class="square" aria-label="关闭" data-close>{% include icon.html name="close" %}</button>
+    </div>
+    <p id="result-status" role="status"></p>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

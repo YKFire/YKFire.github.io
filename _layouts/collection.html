@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{% if page.type == 'category' %}
+  <section class="wrap library filtered" aria-label="分类文章">
+    <a class="parent" href="{{ '/categories/' | relative_url }}">文章分类</a>
+    {% include cards.html posts=page.posts heading=page.title %}
+  </section>
+{% else %}
+  <div class="wrap compact">
+    <a class="parent" href="{{ '/tags/' | relative_url }}">标签</a>
+    <h1>{{ page.title | escape }}<small>共 {{ page.posts.size }} 篇</small></h1>
+    {% include timeline.html posts=page.posts %}
+  </div>
+{% endif %}

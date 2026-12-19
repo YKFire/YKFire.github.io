@@ -1,0 +1,17 @@
+<div class="topics">
+  {% for pair in site.data.topics %}
+    {% case pair[0] %}
+      {% when "技术科普" %}{% assign icon = "code" %}
+      {% when "计算机网络" %}{% assign icon = "globe" %}
+      {% when "数据结构与算法" %}{% assign icon = "tree" %}
+      {% when "数据结构" %}{% assign icon = "layers" %}
+      {% when "随笔" %}{% assign icon = "pen" %}
+      {% when "实用工具" %}{% assign icon = "wrench" %}
+      {% when "技术实践" %}{% assign icon = "terminal" %}
+      {% else %}{% assign icon = "book" %}
+    {% endcase %}
+    <a href="{{ '/categories/' | relative_url }}{{ pair[0] | slugify }}/">
+      {% include icon.html name=icon %}{{ pair[0] }}<span>{{ pair[1].size }}</span>
+    </a>
+  {% endfor %}
+</div>

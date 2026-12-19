@@ -1,0 +1,44 @@
+<div class="section-title">
+  {% if page.type == 'category' or paginator.page > 1 %}
+    <h1>{{ include.heading | escape }}</h1>
+  {% else %}
+    <h2>{{ include.heading | escape }}</h2>
+  {% endif %}
+  <div class="article-tools">
+    <details class="filter">
+      <summary>{% if page.type == 'category' %}切换分类{% else %}全部分类{% endif %}{% include icon.html name="right" %}</summary>
+      <nav aria-label="按分类查看">
+        <a href="{{ '/' | relative_url }}#articles">全部分类<span>{{ site.posts.size }}</span></a>
+        {% for pair in site.data.topics %}
+        <a href="{{ '/categories/' | relative_url }}{{ pair[0] | slugify }}/"{% if page.title == pair[0] %} aria-current="page"{% endif %}>{{ pair[0] | escape }}<span>{{ pair[1].size }}</span></a>
+        {% endfor %}
+      </nav>
+    </details>
+    <div class="view" role="group" aria-label="文章布局">
+      <button class="square" aria-label="网格视图" title="网格视图" data-view="grid" aria-pressed="true">{% include icon.html name="grid" %}</button>
+      <button class="square" aria-label="列表视图" title="列表视图" data-view="list" aria-pressed="false">{% include icon.html name="list" %}</button>
+    </div>
+  </div>
+</div>
+<div class="articles">
+  {% for post in include.posts %}
+    {% assign cell = post.cover | minus: 1 | modulo: 9 %}
+    {% assign x = cell | modulo: 3 | times: 50 %}
+    {% assign y = cell | divided_by: 3 | times: 50 %}
+    <article class="entry">
+      <div class="cover" aria-hidden="true">
+        <div class="visual{% if post.cover > 9 %} systems{% endif %}" style="background-position: {{ x }}% {{ y }}%"></div>
+      </div>
+      <div class="info">
+        <div class="meta">
+          {% assign topic = post.categories | first %}
+          {% if topic %}<a href="{{ '/categories/' | relative_url }}{{ topic | slugify }}/">{{ topic | escape }}</a>{% endif %}
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+        </div>
+        <h3><a href="{{ post.url | relative_url | escape }}">{{ post.title | escape }}</a></h3>
+        <p>{{ post.description | default: post.excerpt | strip_html | strip | truncate: 85 | escape }}</p>
+        <div class="entry-end"><span>{{ post.minutes }} 分钟阅读</span>{% include icon.html name="external" %}</div>
+      </div>
+    </article>
+  {% endfor %}
+</div>

@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<div class="wrap bio">
+  <header>
+    <div>
+      <h1>关于我</h1>
+      <p class="role" lang="en">YKFire · AI Engineer</p>
+    </div>
+    <div class="prism" aria-hidden="true"></div>
+  </header>
+  <div class="bio-body">
+    {{ content }}
+    <div class="actions">
+      <a href="{{ site.github_url }}">{% include icon.html name="github" %}GitHub</a>
+      <a href="mailto:{{ site.email }}">{% include icon.html name="mail" %}{{ site.email }}</a>
+    </div>
+  </div>
+  <section class="selected">
+    <h2>从这几篇读起</h2>
+    {% assign slugs = 'gptprompt,rangeApplication,DataConsistency' | split: ',' %}
+    {% for slug in slugs %}
+      {% assign post = site.posts | where: 'slug', slug | first %}
+      {% if post %}
+        <a class="selection" href="{{ post.url | relative_url | escape }}">{{ post.title | escape }} {% include icon.html name="external" %}</a>
+      {% endif %}
+    {% endfor %}
+  </section>
+</div>

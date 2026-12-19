@@ -1,0 +1,41 @@
+---
+layout: default
+---
+<article class="wrap reading post">
+  <header class="post-header">
+    <div class="post-byline">
+      {% assign topic = page.categories | first %}
+      {% if topic %}<a href="{{ '/categories/' | relative_url }}{{ topic | slugify }}/">{{ topic | escape }}</a>{% endif %}
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y 年 %-m 月 %-d 日' }}</time>
+      <span>阅读约 {{ page.minutes }} 分钟</span>
+    </div>
+    <h1>{{ page.title | escape }}</h1>
+  </header>
+  {% if page.toc %}
+    <aside class="outline" hidden>
+      <details open>
+        <summary>文章目录<span aria-hidden="true"></span></summary>
+        <nav aria-label="文章目录"></nav>
+      </details>
+    </aside>
+  {% endif %}
+  <div class="post-body">
+    <div class="prose">{{ content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}</div>
+    {% if page.tags.size > 0 %}
+      <div class="labels">
+        {% for tag in page.tags %}
+          {% if tag == '学习' and page.tags.size > 1 %}{% continue %}{% endif %}
+          <a href="{{ '/tags/' | relative_url }}{{ tag | slugify }}/"># {{ tag | escape }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <nav class="neighbors" aria-label="相邻文章">
+      {% if page.previous %}<a rel="prev" href="{{ page.previous.url | relative_url | escape }}"><span>← 上一篇</span>{{ page.previous.title | escape }}</a>{% endif %}
+      {% if page.next %}<a rel="next" href="{{ page.next.url | relative_url | escape }}"><span>下一篇 →</span>{{ page.next.title | escape }}</a>{% endif %}
+    </nav>
+  </div>
+</article>
+<dialog id="zoom" aria-label="查看大图">
+  <button class="square" aria-label="关闭" data-close>{% include icon.html name="close" %}</button>
+  <img alt="">
+</dialog>

@@ -1,0 +1,29 @@
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <svg width="34" height="29" viewBox="2 6 36 28" fill="currentColor" aria-hidden="true">
+        <path d="M3 8h7l5.5 8-3.5 5zM21 8h7L12 32H5zM30 13h7l-9 9 8 10h-8l-7-9z"/>
+      </svg>
+      {{ site.title }}
+    </a>
+    <nav aria-label="主导航" id="nav">
+      <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>首页</a>
+      {% for tab in site.tabs %}
+        <a href="{{ tab.url | relative_url }}"{% if page.url contains tab.url %} aria-current="page"{% endif %}>{{ tab.title }}</a>
+      {% endfor %}
+    </nav>
+    <div class="tools">
+      <button class="square" aria-label="搜索文章" title="搜索文章" aria-haspopup="dialog" data-search>
+        {% include icon.html name="search" %}
+      </button>
+      <button class="square" id="theme" aria-label="切换深浅色模式" title="切换深浅色模式">
+        {% include icon.html name="moon" %}{% include icon.html name="sun" %}
+      </button>
+      <a class="square github-link" href="{{ site.github_url }}" aria-label="GitHub" title="GitHub">{% include icon.html name="github" %}</a>
+      <button class="square" id="toggle-nav" aria-controls="nav" aria-expanded="false" aria-label="菜单">
+        {% include icon.html name="menu" %}{% include icon.html name="close" %}
+      </button>
+    </div>
+  </div>
+  {% if page.layout == 'post' %}<div id="progress"></div>{% endif %}
+</header>
